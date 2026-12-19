@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Tally",
+      "hasCanvas": false,
+      "bodyTextLen": 877,
+      "bodyTextHash": "4b760df85f31f090d686eaa5f8a6765f26c7561a467aa8298831f96cb78dabec",
+      "bodyTextPrefix": "BUDGET · INR Tally November 2026 Add Nov Earlier Later On your l",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Tally",
+      "hasCanvas": false,
+      "bodyTextLen": 877,
+      "bodyTextHash": "3dde034ab334c46af8152d85143b8731310e54f74e3e2ae1edf3b7d8500d6b45",
+      "bodyTextPrefix": "BUDGET · INR Tally Add November 2026 Nov Earlier Later On your l",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
