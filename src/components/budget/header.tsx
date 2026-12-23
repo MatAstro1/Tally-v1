@@ -21,6 +21,7 @@ import {
 } from "@/lib/budget/catalog";
 import { useBudgetStore } from "@/lib/budget/store";
 import { SettingsButton } from "@/components/budget/settings-dialog";
+import { InstallButton } from "@/components/budget/install-button";
 import { usePreferences } from "@/lib/budget/preferences";
 import { cn } from "@/lib/utils";
 
@@ -124,6 +125,7 @@ export function AppHeader({ onAdd }: HeaderProps) {
             <Trash2 className="size-4" />
           </Button>
           <SettingsButton />
+          <InstallButton />
           <Button onClick={onAdd} className="hidden pl-3.5 pr-4 sm:inline-flex">
             <Plus className="size-4" />
             Add
