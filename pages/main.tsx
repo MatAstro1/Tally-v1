@@ -27,3 +27,9 @@ function Shell() {
 
 const root = document.getElementById("root");
 if (root) createRoot(root).render(<Shell />);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
