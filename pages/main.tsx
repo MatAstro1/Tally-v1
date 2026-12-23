@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Toaster } from "sonner";
 import { TallyApp } from "@/budget-app";
 import { applyTheme, usePreferences } from "@/lib/budget/preferences";
-import "@/styles.css";
+import "./pages.css";
 
 function Shell() {
   const theme = usePreferences((s) => s.theme);
