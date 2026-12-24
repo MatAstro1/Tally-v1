@@ -1,4 +1,4 @@
-const CACHE = "tally-pages-v2";
+const CACHE = "tally-pages-v3";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
