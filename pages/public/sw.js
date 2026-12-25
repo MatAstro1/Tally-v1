@@ -1,9 +1,20 @@
-const CACHE = "tally-pages-v3";
+const CACHE = "tally-pages-v4";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
-      cache.addAll(["./" , "./index.html", "./favicon.svg", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]),
+      cache.addAll([
+        "./",
+        "./index.html",
+        "./favicon.svg",
+        "./manifest.webmanifest",
+        "./icon-192.png",
+        "./icon-512.png",
+        "./icon-maskable-192.png",
+        "./icon-maskable.png",
+        "./icon-monochrome-192.png",
+        "./icon-monochrome.png",
+      ]),
     ),
   );
   self.skipWaiting();
