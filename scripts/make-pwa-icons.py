@@ -15,7 +15,6 @@ OUT = Path(__file__).resolve().parents[1] / "pages" / "public"
 INK = (26, 25, 21, 255)
 CREAM = (243, 240, 232, 255)
 SAGE = (61, 107, 82, 255)
-BLACK = (0, 0, 0, 255)
 
 
 def chunk(tag: bytes, data: bytes) -> bytes:
@@ -65,23 +64,16 @@ def paint_round_rect(pixels: bytearray, size: int, x0: float, y0: float, x1: flo
 
 def draw_bars(pixels: bytearray, size: int, colors: tuple[tuple[int, int, int, int], ...]) -> None:
     scale = size / 32
+
     def bar(x: float, y: float, w: float, h: float, color: tuple[int, int, int, int]) -> None:
-        paint_round_rect(pixels, size, x * scale, y * scale, (x + w) * scale, (y + h) * scale, 1.6 * scale, color)
+        paint_round_rect(pixels, size, x * scale, y * scale, (x + w) * scale, (y + h) * scale, 1.75 * scale, color)
 
-    bar(7, 9, 18, 3.2, colors[0])
-    bar(7, 14.4, 13, 3.2, colors[1])
-    bar(7, 19.8, 8, 3.2, colors[2])
-
-
-def any_icon(size: int) -> bytearray:
-    pixels = bytearray(size * size * 4)
-    radius = size * (8 / 32)
-    paint_round_rect(pixels, size, 0.5, 0.5, size - 0.5, size - 0.5, radius, INK)
-    draw_bars(pixels, size, (CREAM, CREAM, SAGE))
-    return pixels
+    bar(6.5, 8.2, 19, 3.5, colors[0])
+    bar(6.5, 14.25, 13.5, 3.5, colors[1])
+    bar(6.5, 20.3, 8.2, 3.5, colors[2])
 
 
-def maskable_icon(size: int) -> bytearray:
+def filled_icon(size: int) -> bytearray:
     pixels = bytearray(INK) * (size * size)
     draw_bars(pixels, size, (CREAM, CREAM, SAGE))
     return pixels
@@ -89,16 +81,15 @@ def maskable_icon(size: int) -> bytearray:
 
 def monochrome_icon(size: int) -> bytearray:
     pixels = bytearray(size * size * 4)
-    draw_bars(pixels, size, (BLACK, BLACK, BLACK))
+    white = (255, 255, 255, 255)
+    draw_bars(pixels, size, (white, white, white))
     return pixels
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    write_png(OUT / "icon-192.png", 192, any_icon(192))
-    write_png(OUT / "icon-512.png", 512, any_icon(512))
-    write_png(OUT / "icon-maskable-192.png", 192, maskable_icon(192))
-    write_png(OUT / "icon-maskable.png", 512, maskable_icon(512))
+    for size, name in ((192, "icon-192.png"), (512, "icon-512.png"), (192, "icon-maskable-192.png"), (512, "icon-maskable.png")):
+        write_png(OUT / name, size, filled_icon(size))
     write_png(OUT / "icon-monochrome-192.png", 192, monochrome_icon(192))
     write_png(OUT / "icon-monochrome.png", 512, monochrome_icon(512))
 
