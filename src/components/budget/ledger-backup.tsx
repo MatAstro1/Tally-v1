@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent } from "react";
-import { Archive, Upload } from "lucide-react";
+import { Archive, CloudDownload, CloudUpload, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { formatMonthLabel, monthFromDate } from "@/lib/budget/catalog";
 import { downloadText, ledgerToJson } from "@/lib/budget/export";
+import { loadLedgerFromDrive, syncLedgerToDrive } from "@/lib/budget/drive";
 import { parseLedgerFile, type ImportedLedger } from "@/lib/budget/import";
 import { usePreferences } from "@/lib/budget/preferences";
 import { useBudgetStore } from "@/lib/budget/store";
@@ -25,8 +26,11 @@ export function LedgerBackup() {
   const month = useBudgetStore((s) => s.month);
   const replaceLedger = useBudgetStore((s) => s.replaceLedger);
   const currency = usePreferences((s) => s.currency);
+  const gmail = usePreferences((s) => s.gmail);
+  const googleClientId = usePreferences((s) => s.googleClientId);
   const fileRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<ImportedLedger | null>(null);
+  const [syncing, setSyncing] = useState<"save" | "load" | null>(null);
 
   function saveAll() {
     downloadText(
@@ -35,6 +39,34 @@ export function LedgerBackup() {
       "application/json",
     );
     toast("Saved the full backup");
+  }
+
+  async function syncSave() {
+    setSyncing("save");
+    try {
+      await syncLedgerToDrive(
+        ledgerToJson(transactions, goals, month, customCategories, currency),
+        googleClientId,
+        gmail,
+      );
+      toast("Saved the full backup to Google Drive");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not save to Google Drive.");
+    } finally {
+      setSyncing(null);
+    }
+  }
+
+  async function syncLoad() {
+    setSyncing("load");
+    try {
+      const text = await loadLedgerFromDrive(googleClientId, gmail);
+      setPending(parseLedgerFile(text));
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not load from Google Drive.");
+    } finally {
+      setSyncing(null);
+    }
   }
 
   function onFile(event: ChangeEvent<HTMLInputElement>) {
@@ -96,6 +128,14 @@ export function LedgerBackup() {
         >
           <Upload className="size-4" />
           Load all
+        </Button>
+        <Button type="button" variant="secondary" className="h-11" disabled={syncing != null} onClick={syncSave}>
+          <CloudUpload className="size-4" />
+          {syncing === "save" ? "Saving\u2026" : "Sync save"}
+        </Button>
+        <Button type="button" variant="secondary" className="h-11" disabled={syncing != null} onClick={syncLoad}>
+          <CloudDownload className="size-4" />
+          {syncing === "load" ? "Loading\u2026" : "Sync load"}
         </Button>
       </div>
 
