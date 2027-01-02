@@ -22,6 +22,10 @@ export function SettingsButton() {
   const [open, setOpen] = useState(false);
   const theme = usePreferences((s) => s.theme);
   const currency = usePreferences((s) => s.currency);
+  const gmail = usePreferences((s) => s.gmail);
+  const googleClientId = usePreferences((s) => s.googleClientId);
+  const setGmail = usePreferences((s) => s.setGmail);
+  const setGoogleClientId = usePreferences((s) => s.setGoogleClientId);
   const setTheme = usePreferences((s) => s.setTheme);
   const setCurrency = usePreferences((s) => s.setCurrency);
 
@@ -93,6 +97,39 @@ export function SettingsButton() {
                 );
               })}
             </div>
+          </div>
+
+          <div className="grid gap-3">
+            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Google Drive</p>
+            <label className="grid gap-1 text-sm">
+              <span className="text-muted-foreground">Gmail</span>
+              <input
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="you@gmail.com"
+                value={gmail}
+                onChange={(event) => setGmail(event.target.value)}
+                className="min-h-11 rounded-xl bg-surface px-3 shadow-[var(--shadow-border)] outline-none"
+              />
+            </label>
+            <label className="grid gap-1 text-sm">
+              <span className="text-muted-foreground">Google client ID</span>
+              <input
+                type="text"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="\u2026.apps.googleusercontent.com"
+                value={googleClientId}
+                onChange={(event) => setGoogleClientId(event.target.value)}
+                className="min-h-11 rounded-xl bg-surface px-3 shadow-[var(--shadow-border)] outline-none"
+              />
+            </label>
+            <p className="text-xs text-pretty text-muted-foreground">
+              Typing a Gmail address does not grant access. In Google Cloud, enable the Drive API,
+              create a Web OAuth client, and add https://matastro1.github.io as an allowed origin.
+              Sync save then writes tally-ledger.json, the same file as Save all.
+            </p>
           </div>
         </DialogContent>
       </Dialog>
