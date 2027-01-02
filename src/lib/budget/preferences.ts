@@ -15,17 +15,21 @@ export const CURRENCIES: Record<
   CurrencyCode,
   { code: CurrencyCode; symbol: string; locale: string; name: string }
 > = {
-  INR: { code: "INR", symbol: "₹", locale: "en-IN", name: "Indian rupee" },
+  INR: { code: "INR", symbol: "\u20b9", locale: "en-IN", name: "Indian rupee" },
   USD: { code: "USD", symbol: "$", locale: "en-US", name: "US dollar" },
-  EUR: { code: "EUR", symbol: "€", locale: "de-DE", name: "Euro" },
-  GBP: { code: "GBP", symbol: "£", locale: "en-GB", name: "British pound" },
+  EUR: { code: "EUR", symbol: "\u20ac", locale: "de-DE", name: "Euro" },
+  GBP: { code: "GBP", symbol: "\u00a3", locale: "en-GB", name: "British pound" },
 };
 
 type Preferences = {
   theme: ThemeId;
   currency: CurrencyCode;
+  gmail: string;
+  googleClientId: string;
   setTheme: (theme: ThemeId) => void;
   setCurrency: (currency: CurrencyCode) => void;
+  setGmail: (gmail: string) => void;
+  setGoogleClientId: (googleClientId: string) => void;
 };
 
 export const usePreferences = create<Preferences>()(
@@ -33,8 +37,12 @@ export const usePreferences = create<Preferences>()(
     (set) => ({
       theme: "paper",
       currency: "INR",
+      gmail: "",
+      googleClientId: "",
       setTheme: (theme) => set({ theme }),
       setCurrency: (currency) => set({ currency }),
+      setGmail: (gmail) => set({ gmail: gmail.trim() }),
+      setGoogleClientId: (googleClientId) => set({ googleClientId: googleClientId.trim() }),
     }),
     { name: "tally-preferences" },
   ),
